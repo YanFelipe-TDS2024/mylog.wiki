@@ -23,4 +23,4 @@ Com uma estrutura simples, o framework permite que desenvolvedores registrem men
 
 Explore a documentação para entender como o MyLog funciona, conhecer sua arquitetura e descobrir como utilizar suas funcionalidades.
 
-[Visão Geral](Visão-Geral.md) · [Arquitetura](Arquitetura.md)
+[Visão Geral](Visão-Geral) · [Arquitetura](Arquitetura.md)
