@@ -21,6 +21,13 @@ Com uma estrutura simples, o framework permite que desenvolvedores registrem men
 
 ## Conheça o framework
 
-Explore a documentação para entender como o MyLog funciona, conhecer sua arquitetura e descobrir como utilizar suas funcionalidades.
+Explore a documentação para conhecer o MyLog, entender seu funcionamento e aprender sobre suas principais funcionalidades.
 
-[Visão Geral](Visão-Geral) · [Arquitetura](Arquitetura)
+### Sumário
+
+- [1 - Home](Home)
+- [2 - Visão Geral](Visão-Geral)
+- [3 - Arquitetura](Arquitetura)
+- [4 - Instalação e Setup](Instalação-Setup)
+- [5 - Tutorial Prático](Tutorial-Prático)
+- [6 - Análise Crítica](Análise-Crítica)
