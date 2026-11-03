@@ -1,9 +1,3 @@
-
----
-layout: home
-title: MyLog
----
-
 # MyLog Framework
 
 Um framework PHP simples e reutilizável para registro, organização e análise de logs.
