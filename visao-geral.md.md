@@ -1,8 +1,3 @@
-
----
-title: Visão Geral
----
-
 # Visão Geral
 
 ## O que é o MyLog?
