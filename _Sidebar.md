@@ -1,5 +1,5 @@
 # MyLog Framework
 
 - [[Home]]
-- [[Visão Geral]]
-- [[Arquitetura]]
+- [[1 - Visão Geral]](Visão Geral)
+- [[2 - Arquitetura]](Arquitetura)
