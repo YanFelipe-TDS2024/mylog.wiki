@@ -2,4 +2,4 @@
 
 - [[Home]]
 - [[Visão Geral]]
-- [[2 - Arquitetura]]
+- [[Arquitetura]]
