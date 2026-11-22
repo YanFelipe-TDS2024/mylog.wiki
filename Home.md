@@ -1,14 +1,13 @@
+
 # MyLog Framework
 
 Um framework PHP simples e reutilizável para registro, organização e análise de logs.
 
-O MyLog foi desenvolvido para facilitar o monitoramento de aplicações, permitindo registrar acontecimentos importantes, identificar erros e consultar informações armazenadas em arquivos de log.
+O MyLog foi desenvolvido para facilitar o monitoramento de aplicações, permitindo registrar acontecimentos importantes, identificar erros e consultar informações armazenadas em arquivos de log. Sua estrutura centraliza as funcionalidades de registro e análise, oferecendo uma maneira organizada de acompanhar o comportamento de diferentes sistemas.
 
 ## Sobre o projeto
 
-O MyLog é uma ferramenta desenvolvida em PHP que oferece funcionalidades de logging e análise de registros. Seu objetivo é fornecer uma solução organizada e de fácil utilização para aplicações que precisam acompanhar seu próprio funcionamento.
-
-Com uma estrutura simples, o framework permite que desenvolvedores registrem mensagens, armazenem informações relevantes e consultem os registros posteriormente.
+O MyLog é uma ferramenta desenvolvida em PHP que oferece funcionalidades de logging e análise de registros. Seu objetivo é fornecer uma solução de fácil utilização para aplicações que precisam acompanhar seu próprio funcionamento, permitindo que desenvolvedores registrem mensagens, armazenem informações relevantes e consultem os registros posteriormente.
 
 ## Principais funcionalidades
 
@@ -17,11 +16,12 @@ Com uma estrutura simples, o framework permite que desenvolvedores registrem men
 - Organização dos registros por data.
 - Rotação automática de arquivos conforme o tamanho máximo configurado.
 - Registro de exceções e informações adicionais.
-- Filtragem de logs por nível e período.
+- Filtragem de logs por nível de severidade e período.
+- Configuração de diretório, fuso horário e tamanho máximo dos arquivos.
 
 ## Conheça o framework
 
-Explore a documentação para conhecer o MyLog, entender seu funcionamento e aprender sobre suas principais funcionalidades.
+Explore a documentação para conhecer o MyLog, entender sua arquitetura, acompanhar seu funcionamento e avaliar suas funcionalidades.
 
 ### Sumário
 
