@@ -3,35 +3,25 @@
 
 ## Como o MyLog funciona por dentro?
 
-O MyLog utiliza uma arquitetura baseada na separação de responsabilidades.
+O MyLog utiliza o padrão arquitetural **Facade (Fachada)**, que consiste em oferecer um ponto de acesso centralizado para um conjunto de funcionalidades internas. Nesse framework, a classe `MyLog` desempenha esse papel, permitindo que o desenvolvedor utilize os recursos de registro e análise sem precisar interagir diretamente com todas as classes responsáveis por essas operações.
 
-Isso significa que cada classe possui uma função específica dentro do framework. Essa organização facilita a manutenção do código, permite reutilizar funcionalidades e torna o projeto mais simples de compreender.
-
-A classe `MyLog` funciona como o ponto de entrada da ferramenta. A partir dela, o usuário pode registrar informações ou consultar os registros existentes.
-
-Internamente, o framework utiliza duas classes principais: `Logger` e `Analyzer`.
+Para entender melhor, podemos comparar o MyLog com uma central de atendimento de uma empresa. O cliente realiza uma solicitação em um único lugar, e a central encaminha o pedido ao setor responsável. Da mesma forma, a aplicação utiliza a classe `MyLog`, que encaminha cada solicitação para a classe adequada: `Logger`, responsável pelo registro, ou `Analyzer`, responsável pela análise.
 
 ## Organização da arquitetura
 
-O framework pode ser dividido em três componentes principais:
+O framework possui três classes principais:
 
-### MyLog
+### MyLog — Fachada
 
-É a classe principal do framework.
+É a classe principal e o ponto de entrada do framework. Centraliza as configurações, disponibiliza os métodos de registro e análise e encaminha as solicitações para as classes responsáveis por cada operação.
 
-Ela funciona como uma interface entre o desenvolvedor e as funcionalidades da ferramenta. É responsável por receber as solicitações de registro e análise, além de centralizar as configurações do framework.
+### Logger — Registro
 
-### Logger
+É responsável por transformar as informações recebidas em registros estruturados no formato JSON e armazená-los em arquivos. Também controla o tamanho dos arquivos e realiza sua rotação quando necessário.
 
-É responsável pelo registro das mensagens.
+### Analyzer — Análise
 
-Recebe as informações encaminhadas pela classe `MyLog` e realiza o armazenamento dos registros em arquivos.
-
-### Analyzer
-
-É responsável pela análise dos registros armazenados.
-
-Permite consultar os arquivos de log e realizar filtros de acordo com os critérios definidos pelo usuário.
+É responsável por consultar os arquivos de log armazenados no diretório configurado. Realiza a leitura dos registros e disponibiliza métodos para filtrá-los por nível de severidade ou intervalo de datas.
 
 ## Esquema de funcionamento
 
@@ -39,47 +29,43 @@ O funcionamento geral do framework pode ser representado pelo seguinte esquema:
 
 ```mermaid
 flowchart TD
-    A[Aplicação PHP] --> B[MyLog]
+    A[Aplicação PHP] --> B[MyLog - Facade]
 
-    B --> C[Logger]
-    B --> D[Analyzer]
+    B -->|Solicitação de registro| C[Logger]
+    B -->|Solicitação de análise| D[Analyzer]
 
-    C --> E[Arquivos de Log JSON]
-    E --> D
+    C -->|Grava os registros| E[(Arquivos de Log JSON)]
+    D -->|Lê os registros| E
 
-    D --> F[Registros Filtrados]
+    D --> F[Resultados da análise]
 ```
 
-A aplicação utiliza a classe `MyLog` para acessar o framework.
+A aplicação utiliza a classe `MyLog` como ponto de acesso ao framework. Quando deseja registrar uma mensagem, a solicitação é encaminhada ao `Logger`, que realiza a gravação nos arquivos. Quando deseja consultar informações, a solicitação é encaminhada ao `Analyzer`, que acessa diretamente os arquivos armazenados, realiza a leitura e retorna os resultados.
 
-Quando uma mensagem precisa ser registrada, a solicitação é encaminhada ao `Logger`, que realiza o armazenamento em arquivos.
+Dessa maneira, as duas classes trabalham de forma independente, utilizando os mesmos arquivos como meio de armazenamento e consulta.
 
-Quando o desenvolvedor deseja consultar informações, a classe `MyLog` utiliza o `Analyzer`, que lê os registros existentes e retorna os resultados da análise.
+## Conceitos principais do funcionamento
 
-## Conceitos principais
+### 1. Centralização com o padrão Facade
 
-### Separação de responsabilidades
+O padrão Facade é o principal conceito arquitetural do MyLog. Em vez de exigir que a aplicação conheça e utilize diretamente as classes `Logger` e `Analyzer`, a classe `MyLog` oferece uma interface simplificada para acessar suas funcionalidades.
 
-Cada classe possui uma responsabilidade específica.
+Isso torna a utilização do framework mais prática, pois o desenvolvedor precisa conhecer principalmente uma única classe para realizar as operações disponíveis.
 
-A classe `MyLog` centraliza o acesso ao framework, enquanto `Logger` e `Analyzer` realizam tarefas distintas.
+### 2. Armazenamento estruturado em JSON
 
-Essa divisão evita que todas as funcionalidades fiquem concentradas em uma única classe.
+Cada mensagem registrada é transformada em um objeto JSON contendo informações padronizadas: data e horário, nível de severidade, mensagem e contexto adicional.
 
-### Reutilização de código
+Esse formato permite armazenar diferentes tipos de informações de maneira organizada, facilitando a leitura e a análise posterior dos registros.
 
-O framework pode ser utilizado em diferentes aplicações PHP.
+### 3. Rotação e controle de arquivos
 
-Em vez de desenvolver um sistema de registro de logs para cada projeto, o desenvolvedor pode reutilizar o MyLog e suas funcionalidades.
+O framework possui um mecanismo para controlar o tamanho dos arquivos de log. Quando um novo registro ultrapassa o limite configurado, o arquivo atual é renomeado e recebe um novo índice numérico, enquanto a gravação continua em um novo arquivo.
 
-### Organização e análise de dados
-
-Os registros são armazenados em um formato estruturado, permitindo que sejam consultados posteriormente.
-
-A separação entre registro e análise facilita a organização dos dados e permite que as informações sejam utilizadas para acompanhar o comportamento das aplicações.
+Além disso, o `Logger` utiliza bloqueios de arquivos durante a escrita, reduzindo o risco de conflitos quando diferentes operações tentam registrar informações simultaneamente.
 
 ## Conclusão
 
-O MyLog apresenta uma estrutura simples, organizada e reutilizável.
+A arquitetura do MyLog combina o padrão Facade com a divisão das funcionalidades de registro e análise em classes específicas. Essa organização permite centralizar o acesso ao framework, manter os arquivos estruturados e facilitar a consulta das informações armazenadas.
 
-Sua arquitetura permite separar o registro de informações da análise dos dados, oferecendo uma solução que pode ser integrada a diferentes aplicações PHP.
+Com isso, o MyLog oferece uma solução simples e reutilizável para o monitoramento de aplicações PHP.
