@@ -30,7 +30,7 @@ Explore a documentação para conhecer o MyLog, entender sua arquitetura, acompa
 
 - [1 - Home](Home)
 - [2 - Visão Geral](Visão-Geral)
-- [[3 - Arquitetura](https://claude.ai/chat/Arquitetura)](Arquitetura)
-- [[4 - Instalação e Setup](https://claude.ai/chat/Instala%C3%A7%C3%A3o-Setup)](Instalação-Setup)
-- [[5 - Tutorial Prático](https://claude.ai/chat/Tutorial-Pr%C3%A1tico)](Tutorial-Prático)
-- [[6 - Análise Crítica](https://claude.ai/chat/An%C3%A1lise-Cr%C3%ADtica)](Análise-Crítica)
+- [3 - Arquitetura](Arquitetura)
+- [4 - Instalação e Setup](Instalação-Setup)
+- [5 - Tutorial Prático](Tutorial-Prático)
+- [6 - Análise Crítica](Análise-Crítica)
