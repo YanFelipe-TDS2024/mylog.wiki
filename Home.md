@@ -28,7 +28,7 @@ Explore a documentação para conhecer o MyLog, entender sua arquitetura, acompa
 
 ### Sumário
 
-- [[1 - Home]]
+- [1 - Home](Home)
 - [[2 - Visão Geral](https://claude.ai/chat/Vis%C3%A3o-Geral)](Visão-Geral)
 - [[3 - Arquitetura](https://claude.ai/chat/Arquitetura)](Arquitetura)
 - [[4 - Instalação e Setup](https://claude.ai/chat/Instala%C3%A7%C3%A3o-Setup)](Instalação-Setup)
